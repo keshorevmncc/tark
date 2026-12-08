@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevOps Task Manager</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 48px 16px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .container {
+            max-width: 620px;
+            margin: auto;
+            padding: 32px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(15, 23, 42, .08);
+        }
+        h1 { margin-top: 0; }
+        .subtitle { color: #64748b; }
+        form.add-form { display: flex; gap: 8px; margin: 28px 0; }
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+        button, .button {
+            padding: 11px 14px;
+            border: 0;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        ul { padding: 0; }
+        li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            list-style: none;
+            margin: 10px 0;
+            padding: 13px;
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .done { color: #15803d; text-decoration: line-through; }
+        .toggle-form { margin: 0; }
+        .toggle-button { background: #475569; white-space: nowrap; }
+        .footer { margin-top: 28px; color: #64748b; font-size: 13px; }
+        @media (max-width: 480px) {
+            .container { padding: 22px; }
+            form.add-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <h1>Task Manager</h1>
+        <p class="subtitle">A small application deployed with Docker and Jenkins CI/CD.</p>
+
+        <form class="add-form" action="{{ url_for('add_task') }}" method="POST">
+            <input type="text" name="title" placeholder="Enter a new task" required>
+            <button type="submit">Add Task</button>
+        </form>
+
+        <h2>My Tasks</h2>
+        {% if tasks %}
+        <ul>
+            {% for task in tasks %}
+            <li>
+                <span class="{{ 'done' if task.done else '' }}">{{ task.title }}</span>
+                <form class="toggle-form" action="{{ url_for('complete_task', task_id=task.id) }}" method="POST">
+                    <button class="toggle-button" type="submit">
+                        {{ 'Reopen' if task.done else 'Complete' }}
+                    </button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p>No tasks yet. Add your first task above.</p>
+        {% endif %}
+
+        <p class="footer">Health endpoint: <code>/health</code></p>
+    </main>
+</body>
+</html>

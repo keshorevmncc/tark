@@ -1,0 +1,9 @@
+services:
+  task-manager:
+    build:
+      context: .
+    image: task-manager:latest
+    container_name: task-manager
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
